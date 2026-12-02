@@ -1,0 +1,25 @@
+#+title: Advent of Code 2026
+#+author: Ben Domine
+
+* Overview
+These are my Advent of Code solutions for 2026. I’ve never done this in full before, so hopefully I have enough time and energy to do them all!
+
+As a fun challenge, I’ve decided to do each day in a different programming language. Thank goodness there’s only 12 days now, as the previous 25 would’ve been a little too much for me. Even with just 12, I’m not sure I know enough programming languages to complete this successfully, but we’ll see!
+
+This is my tentative list, subject to change:
+
+1. [X] Javascript
+2. [X] Emacs Lisp
+3. [ ] SML
+4. [ ] R
+5. [ ] Bash
+6. [ ] Swift
+7. [ ] Rust
+8. [ ] Ruby
+9. [ ] C++
+10. [ ] Python
+11. [ ] Java
+12. [ ] Scratch
+
+
+I’m planning to include each challenge in its own subfolder for better organization. Because AoC requires submitting a result, and not a working program, many of these are ad-hoc and some even involved some manual processing.
