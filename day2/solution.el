@@ -1,3 +1,7 @@
+;; NOTE: As you can see below, this is just my Emacs scratch buffer saved to a file. While the code necessary to
+;; solve this challenge generally is present (mostly), I was really aiming at getting a result fast, not making
+;; a general solution.
+
 ;; This buffer is for text that is not saved, and for Lisp evaluation.
 ;; To create a file, visit it with ‘SPC .’ and enter text in its buffer.
 
