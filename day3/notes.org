@@ -1,0 +1,44 @@
+#+title: Day 3 Notes
+#+author: Ben Domine
+
+* Part 1
+I imagine there’s a better way to do this, but I’m going to go through each line of the map. For each #, I’ll continue to search along that line until I find another #, with the caveat that I stop if the resulting square would exceed the board’s size; more precisely, at a position \((x, y)\) and board size \(s\), I’ll search forward \(n\) tiles, where \(n = \min (s - x - 1, s - y - 1)\). In this search, whenever I find another #, I’ll check the two points on a lower row which would complete this square; if both are #, I’ll add 1 to the square count.
+
+I believe this has complexity \(O\left(s^3\right)\), from each tile in the \(s^2\) board getting checked once and checking a row of length \(s\); this is not ideal but if it works, it works. And it does! I think by far the hardest part of this was writing it in SML, which really feels unwieldy at times. I’m not at all proud of the resulting code and was initially plagued by off-by-one errors.
+
+* Part 2
+Now, the squares can rotate. This feels much harder.
+
+Thinking about this, a square is constrained by two points. Once we have two points, we can check in \(O(1)\) time whether or not they correspond to a square. So, I’ll need to check pairs of # tiles. We can also constrain which pairs we check; firstly to prevent double-counting, and secondly to eliminate pairs whose corresponding square would extend past the board.
+
+Starting with the double-counting issue, I think I’ll check only the pairs whose connecting line has an angle in the range \((-\pi/2, 0]\), so a horizontal line pointing right (like before), all the way down to but not quite reaching a downward-pointing line. This means that from a starting # \((x_1, y_1)\), we have to check all points \((x_2, y_2)\) with \(x_2 > x_1\) and \(y_2 \ge y_1\). This is leading to \(O\left(s^4\right)\) time complexity, so let’s see if we can optimize it a little more.
+
+We can cut out all pairs which would result in one of the two additional points falling off the grid. It’s probably best here to think of the bounding box of the square: we have to check only that the bottom-right point \((x_3, y_3)\) satisfies \(y_3 < s\) and the bottom-left point \((x_4, y_4)\) satisfies \(x_4 \ge 0\).
+
+So, what is \(y_3\) in terms of \(x_1, x_2, y_1, y_2\)? Just looking at the examples, I’m thinking \(y_3 = (x_2 - x_1) + (y_2 - y_1)\). (NOTE FROM FUTURE SELF: THIS IS WRONG.) This makes a lot of sense, actually: to go from point 1 to point 2, we need to go across by \(x_2 - x_1\) and down by \(y_2 - y_1\); then, to go from point 2 to point 3, we need to go /back/ by \(y_2 - y_1\) and down by \(x_2 - x_1\). Adding up the "downs" gives us our expression for \(y_3\) above.
+
+From this, we can find \(x_4\) in terms of \(x_1, x_2, y_1, y_2\) as needed. And using similar logic as before, we’re gonna get \(x_4 = x_1 - (y_2 - y_1) = x_1 + y_1 - y_2\).
+
+So, our conditions become
+
+\begin{gather*}
+x_2 > x_1\\
+y_2 \ge y_1\\
+x_2 < s\\
+y_2 < s\\
+(x_2 - x_1) + (y_2 - y_1) < s\\
+x_1 + y_1 - y_2 \ge 0
+\end{gather*}
+
+Now, the smart thing to do would be to figure out what shape this makes (I imagine a trapezoid of some kind), and iterate over that specifically. But I’m really running short on time, so I’m just going to iterate over the whole rectangle defined by the first four conditions and check the second two on each one.
+
+Update: I really had these formulas wrong. My x and y coordinates ended up being
+
+\begin{gather*}
+x_3 = x_2 - (y_2 - y_1)\\
+y_3 = y_1 + (x_2 - x_1)\\
+x_4 = x_1 - (y_2 - y_1)\\
+y_4 = y_1 + (x_2 - x_1)
+\end{gather*}
+
+and because the input’s pretty small, I didn’t end up triming the input space for a better algorithmic complexity, but just rejected points which would put the square out of the grid. Overall, I’m really not proud of this one.
